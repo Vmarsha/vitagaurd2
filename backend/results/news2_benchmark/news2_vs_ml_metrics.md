@@ -1,0 +1,8 @@
+| scenario                          | method                          |   sensitivity |   specificity |    ppv |     f1 |   missed_abnormal (FN) |   false_alarms (FP) |    auroc |    auprc |
+|:----------------------------------|:--------------------------------|--------------:|--------------:|-------:|-------:|-----------------------:|--------------------:|---------:|---------:|
+| A. Full vitals                    | Random Forest                   |        0.985  |         0.979 | 0.9883 | 0.9866 |                     27 |                  21 |   0.9984 |   0.9992 |
+| A. Full vitals                    | NEWS2 >= 5                      |        0.8344 |         0.964 | 0.9766 | 0.8999 |                    298 |                  36 |   0.9668 |   0.9774 |
+| A. Full vitals                    | NEWS2 >= 5 or any 3             |        0.8978 |         0.94  | 0.9642 | 0.9298 |                    184 |                  60 |   0.9668 |   0.9774 |
+| B. Hardware only (HR, SpO2, temp) | Random Forest (BP/RR defaulted) |        0.9467 |         0.985 | 0.9913 | 0.9685 |                     96 |                  15 |   0.9947 |   0.9973 |
+| B. Hardware only (HR, SpO2, temp) | Partial NEWS2 >= 5 or any 3     |        0.7617 |         1     | 1      | 0.8647 |                    429 |                   0 |   0.9732 |   0.9809 |
+| C. RF + false-alarm guards        | RF + guards                     |        0.9739 |         0.98  | 0.9887 | 0.9812 |                     47 |                  20 | nan      | nan      |

@@ -1,0 +1,28 @@
+# One command:  docker compose up --build
+# Dashboard: http://localhost:3000    Backend: http://localhost:8000/api/health
+#
+# Data (database + login key) is kept in ./data on your computer.
+# To keep your existing records, copy backend/vitaguard.db into ./data/ first.
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"          # the ESP32 posts here: http://<your Mac IP>:8000/api/hardware/ingest
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - ./data:/data
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        # change to http://<your Mac IP>:8000/api/v1 to use the dashboard from other devices
+        VITE_API_BASE_URL: ${VITAGUARD_API_URL:-http://localhost:8000/api/v1}
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

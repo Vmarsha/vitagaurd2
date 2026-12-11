@@ -1,0 +1,69 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+backend/.venv/
+*.db
+*.sqlite3
+
+# Node / Frontend
+node_modules/
+frontend/node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+dist/
+build/
+coverage/
+
+# Environment Variables & Secrets (CRITICAL)
+.env
+.env*.local
+backend/.env
+frontend/.env
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# OS and Editor files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# Temporary logs
+*.log
+
+# VitaGuard — large / generated / legacy files
+backend/*.db
+backend/venv/
+backend/.venv/
+backend/.secret_key
+frontend/dist/
+/models/
+/model.pkl
+_legacy/
+Claude outputs/
+.pytest_cache/
+__pycache__/
+# NOTE: backend/models/model.pkl IS committed (the backend needs it)
+data/

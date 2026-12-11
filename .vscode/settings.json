@@ -1,0 +1,9 @@
+{
+  "files.exclude": {
+    "**/.github": false
+  },
+  "search.exclude": {
+    "**/.github": false
+  },
+  "explorer.excludeGitIgnore": false
+}
